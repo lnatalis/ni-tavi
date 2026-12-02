@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Shiny App</title>
+    <title>TAVI vs SAVR app</title>
     <script
       src="./shinylive/load-shinylive-sw.js"
       type="module"
@@ -24,5 +24,19 @@
     
     <div style="height: 100vh; width: 100vw" id="root"></div>
     
+  
+    <div id="wait" style="position:fixed;left:0;right:0;bottom:0;padding:14px;text-align:center;font:15px sans-serif;background:#e8f3f1;color:#00715f;z-index:9">
+      Loading R in your browser: 1 to 2 minutes the first time, longer on a slow network. Keep this page open.<br>
+      In a hurry? <a href="../tutorial/">Read the tutorial</a> (figures included).
+    </div>
+    <script>
+      const timer = setInterval(() => {
+        let d = document, f;
+        while (d && (f = d.querySelector("iframe"))) d = f.contentDocument;
+        if (d && d.querySelector(".shiny-bound-output")) {
+          document.getElementById("wait").remove(); clearInterval(timer);
+        }
+      }, 1000);
+    </script>
   </body>
 </html>
